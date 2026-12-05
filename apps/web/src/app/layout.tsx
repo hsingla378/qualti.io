@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import { Bricolage_Grotesque, Geist } from 'next/font/google';
+import { Analytics } from '@vercel/analytics/next';
+import { SpeedInsights } from '@vercel/speed-insights/next';
 import { cn } from '@/lib/utils';
 import { Providers } from './providers';
 import { SITE_URL } from '@/lib/marketing-content';
@@ -74,6 +76,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={cn('font-sans', geist.variable, bricolage.variable)}>
       <body className="min-h-screen bg-marketing-stage text-slate-900 antialiased" suppressHydrationWarning>
         <Providers>{children}</Providers>
+        {/*
+          Vercel Web Analytics (page views) and Speed Insights (Core Web
+          Vitals). Both are first-party and cookieless, and both no-op outside
+          a Vercel deployment, so local development and a self-hosted build
+          send nothing. They sit outside <Providers> because they depend on
+          nothing in the React tree and should not re-render with it.
+        */}
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
